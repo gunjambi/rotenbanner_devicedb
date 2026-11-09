@@ -44,11 +44,17 @@ https://www.npmjs.com/package/ios-device-list, Javascript, iOS only.
 
 To update the DB manually, see [Generator Readme](Generator/README.md)
 
+## Getting the Device Model
+
+To get the raw device model for the lookup on iOS, use `systemInfo.machine`. To get raw device model on Android, use `Build.MODEL`.
+
+If you are using Unity, note that `SystemInfo.deviceModel` corresponds to raw model on iOS but on Android has the value of `Build.MANUFACTURER + " " + Build.MODEL`, requiring you to parse the Build.MODEL or using native plugins.
+
 ## Q & A:
 
 **Can I use this on Unity:**
 
-I guess? I guess you could call `DeviceNameLookup.TryGetDisplayName(SystemInfo.deviceModel)` but I haven't tested if this works. Specifically I haven't tested that a) Embedded Resources work b) BrotliStream works on Unity.
+I guess? I guess you could call `DeviceNameLookup.TryGetDisplayName(model)` but I haven't tested if this works. Specifically I haven't tested that a) Embedded Resources work b) BrotliStream works on Unity.
 Removing BrotliStream is easy if need be and replacing Embedded Resource with a file seems easy too.
 
 In short, Unity support is not in the scope of this library but it might incidentally work.
